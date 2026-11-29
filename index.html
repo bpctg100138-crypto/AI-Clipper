@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="AI Reels Factory content planning dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<title>AI Reels Factory</title>
+<style>
+:root{--bg:#090e1b;--panel:#111a2b;--panel2:#172338;--line:#26344b;--muted:#91a0b8;--text:#eef4ff;--green:#53e0a0;--purple:#a78bfa;--red:#fb7185;--amber:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b3150 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding:18px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 20px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#54e0a1,#269c9c);display:grid;place-items:center;color:#07131a;font-size:21px;font-weight:900;box-shadow:0 8px 28px #36c99a33}
+h1{font-size:18px;margin:0;letter-spacing:.2px}.sub{font-size:11px;color:var(--muted);margin-top:3px}.status{border:1px solid #286c56;background:#103328;color:var(--green);border-radius:99px;padding:6px 10px;font-size:11px}
+.hero{padding:22px;border:1px solid #2b405c;border-radius:22px;background:linear-gradient(120deg,#172b40,#121b2d 70%);position:relative;overflow:hidden}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.5px;font-weight:800}.hero h2{font-size:26px;line-height:1.15;margin:10px 0 8px;max-width:520px}.hero p{color:#a9b8cc;font-size:13px;line-height:1.55;max-width:560px;margin:0}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:1px solid var(--line);background:#1b2940;color:var(--text);border-radius:12px;padding:10px 14px;font-weight:650;font-size:12px}
+.btn.primary{background:var(--green);color:#071810;border-color:var(--green)}.btn.ghost{background:transparent}.btn.danger{border-color:#703246;color:#ff9bad}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#121d30,#101827);border-radius:17px;padding:15px}
+.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:25px;margin-top:7px}.stat em{font-style:normal;color:var(--green);font-size:10px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px;gap:10px}.section-head h3{margin:0;font-size:16px}.section-head span{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}
+.pipeline{display:grid;gap:9px}.step{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:13px;background:#121d2e}.step .ico{width:34px;height:34px;border-radius:11px;background:#20334a;display:grid;place-items:center;color:var(--green)}.step b{font-size:12px}.step small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{margin-left:auto;font-size:10px;color:#a9b8cc;border:1px solid #35445b;border-radius:99px;padding:4px 7px}
+.panel h3{margin:0 0 12px;font-size:14px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#aebbd0}.field input,.field textarea,.field select{width:100%;background:#0b1424;border:1px solid #30415a;color:var(--text);border-radius:10px;padding:11px;outline:none}.field textarea{min-height:105px;resize:vertical}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px;margin-top:20px}.tab{white-space:nowrap;border:1px solid var(--line);background:#101a2a;color:#aebbd0;padding:9px 12px;border-radius:99px;font-size:11px}.tab.active{background:#173a32;border-color:#2c8d69;color:var(--green)}
+.view{display:none}.view.active{display:block}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.item{padding:14px;border:1px solid var(--line);background:#111b2c;border-radius:14px}.item h4{font-size:13px;margin:0 0 6px}.item p{font-size:11px;color:var(--muted);line-height:1.5;margin:0 0 10px}.item .row{display:flex;gap:7px;flex-wrap:wrap}
+.pill{font-size:10px;border:1px solid #34465f;color:#b6c4d8;padding:4px 7px;border-radius:99px}
+.list{display:grid;gap:8px}.rowitem{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#111b2c;padding:11px;border-radius:12px}.rowitem b{font-size:12px}.rowitem small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.rowitem .btn{margin-left:auto;padding:7px 9px}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);border:1px dashed #35445b;border-radius:14px;font-size:12px}
+.notice{padding:12px;border-radius:12px;background:#2b2415;border:1px solid #695328;color:#f5d58a;font-size:11px;line-height:1.5;margin-top:12px}
+.progress{height:7px;background:#25334a;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220ee;backdrop-filter:blur(14px);border-top:1px solid #25344a;padding:10px max(14px,calc((100vw - 1050px)/2));display:flex;justify-content:space-around;z-index:5}
+footer button{background:none;border:0;color:#93a2b9;font-size:10px;display:grid;gap:4px;justify-items:center}footer button span{font-size:18px}footer button.active{color:var(--green)}
+.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#e9fff4;color:#092116;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:700;display:none;z-index:10;max-width:90%;text-align:center}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero h2{font-size:23px}.app{padding:12px 13px 100px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">▶</div><div><h1>AI REELS FACTORY</h1><div class="sub">CONTENT COMMAND CENTER</div></div></div><div class="status">● LOCAL MODE</div></header>
+<section class="hero">
+<div class="eyebrow">YOUR CREATOR OPERATING SYSTEM</div><h2>Turn ideas into a weekly content engine.</h2>
+<p>Plan topics, draft scripts, organize production and track publishing from one mobile-friendly workspace.</p>
+<div class="hero-actions"><button class="btn primary" onclick="showView('planner')">＋ Create content plan</button><button class="btn ghost" onclick="showView('settings')">Configure workspace</button></div>
+</section>
+<div class="grid">
+<div class="stat"><small>CONTENT IDEAS</small><strong id="statIdeas">0</strong><em>Saved locally</em></div>
+<div class="stat"><small>SCRIPTS</small><strong id="statScripts">0</strong><em>Drafts created</em></div>
+<div class="stat"><small>READY TO POST</small><strong id="statReady">0</strong><em>Marked ready</em></div>
+<div class="stat"><small>PUBLISHED</small><strong id="statPublished">0</strong><em>Manually confirmed</em></div>
+</div>
+<div class="section-head"><h3>Production pipeline</h3><span>Workspace overview</span></div>
+<div class="layout">
+<div class="panel"><div class="pipeline">
+<div class="step"><div class="ico">⌕</div><div><b>Trend research</b><small>Collect and assess public topic signals</small></div><span class="tag">Setup</span></div>
+<div class="step"><div class="ico">✧</div><div><b>AI content planner</b><small>Choose niche and plan weekly topics</small></div><span class="tag">Ready</span></div>
+<div class="step"><div class="ico">✎</div><div><b>Script studio</b><small>Draft original narration and hooks</small></div><span class="tag">Ready</span></div>
+<div class="step"><div class="ico">♫</div><div><b>Voice & video production</b><small>Prepare assets and edit in your video app</small></div><span class="tag">Manual</span></div>
+<div class="step"><div class="ico">⇧</div><div><b>Publishing</b><small>Track YouTube and Instagram status</small></div><span class="tag">Manual</span></div>
+<div class="step"><div class="ico">▥</div><div><b>Analytics</b><small>Record results and learn from winners</small></div><span class="tag">Setup</span></div>
+</div></div>
+<div class="panel"><h3>Weekly target</h3><div style="display:flex;align-items:baseline;gap:7px"><strong style="font-size:30px" id="weeklyCount">0</strong><span class="muted">/ 7 videos planned</span></div><div class="progress" style="margin:12px 0"><span id="weeklyProgress"></span></div><p class="muted">Create seven ideas, draft scripts and move each item through production. Your browser stores this prototype's data on this device.</p><button class="btn primary" style="width:100%;margin-top:8px" onclick="showView('content')">Open content queue</button><div class="notice">This prototype does not yet connect to AI services or publish accounts. Never enter passwords or API secrets here.</div></div>
+</div>
+<nav class="tabs" aria-label="Workspace sections">
+<button class="tab active" data-view="home" onclick="showView('home')">Overview</button><button class="tab" data-view="planner" onclick="showView('planner')">Planner</button><button class="tab" data-view="content" onclick="showView('content')">Content queue</button><button class="tab" data-view="script" onclick="showView('script')">Script studio</button><button class="tab" data-view="analytics" onclick="showView('analytics')">Analytics</button><button class="tab" data-view="settings" onclick="showView('settings')">Settings</button>
+</nav>
+<section id="view-home" class="view active"></section>
+<section id="view-planner" class="view">
+<div class="section-head"><h3>Weekly content planner</h3><span>Build your 7-day slate</span></div>
+<div class="panel">
+<div class="field"><label>Target niche</label><select id="niche"><option>AI discovers trending niches</option><option>Technology & AI</option><option>Facts & Mystery</option><option>Business & Finance</option><option>Psychology & Human Behavior</option><option>History & Documentary</option><option>Science & Space</option></select></div>
+<div class="field"><label>Audience / angle</label><input id="audience" placeholder="e.g. curious English-speaking viewers"></div>
+<div class="field"><label>Weekly topic ideas (one per line)</label><textarea id="topics" placeholder="Paste seven researched topics here..."></textarea></div>
+<button class="btn primary" onclick="makePlan()">＋ Add topics to content queue</button>
+<p class="muted">For now, paste topics researched with a free AI chat or Google Trends. Automatic trend collection will require a connected backend.</p>
+</div></section>
+<section id="view-content" class="view">
+<div class="section-head"><h3>Content queue</h3><span id="queueCount">0 items</span></div><div id="contentList" class="list"></div>
+</section>
+<section id="view-script" class="view">
+<div class="section-head"><h3>Script studio</h3><span>English narration</span></div>
+<div class="panel">
+<div class="field"><label>Select content item</label><select id="scriptItem"></select></div>
+<div class="field"><label>Video title</label><input id="scriptTitle" placeholder="Enter a compelling title"></div>
+<div class="field"><label>Opening hook</label><textarea id="hook" placeholder="Write a strong 1–2 sentence opening..."></textarea></div>
+<div class="field"><label>Full script (5–7 minute target)</label><textarea id="scriptText" style="min-height:260px" placeholder="Paste or write your original narration here..."></textarea></div>
+<div class="row"><button class="btn primary" onclick="saveScript()">Save script</button><button class="btn" onclick="copyPrompt()">Copy AI writing prompt</button></div>
+<p class="muted">A 5–7 minute English narration often needs roughly 650–950 words, depending on speaking speed.</p>
+</div></section>
+<section id="view-analytics" class="view">
+<div class="section-head"><h3>Performance tracker</h3><span>Enter results after posting</span></div>
+<div class="panel">
+<div class="field"><label>Content item</label><select id="analyticsItem"></select></div>
+<div class="field"><label>YouTube views</label><input id="views" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>Average view duration (seconds)</label><input id="duration" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>Likes</label><input id="likes" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>Notes / what worked</label><textarea id="notes" placeholder="Hook, topic, audience feedback..."></textarea></div>
+<button class="btn primary" onclick="saveAnalytics()">Save performance</button>
+</div><div id="analyticsList" class="list" style="margin-top:12px"></div>
+</section>
+<section id="view-settings" class="view">
+<div class="section-head"><h3>Workspace settings</h3><span>Prototype configuration</span></div>
+<div class="panel">
+<div class="field"><label>App name</label><input value="AI Reels Factory" disabled></div>
+<div class="field"><label>Primary language</label><input value="English" disabled></div>
+<div class="field"><label>Weekly publishing goal</label><input value="1 video per day" disabled></div>
+<div class="field"><label>YouTube channel URL (optional)</label><input id="yt" placeholder="https://youtube.com/@yourchannel"></div>
+<div class="field"><label>Instagram profile URL (optional)</label><input id="ig" placeholder="https://instagram.com/yourprofile"></div>
+<button class="btn primary" onclick="saveSettings()">Save settings</button>
+<div class="notice">Auto-publishing needs a secure backend, platform authorization and API-compliant media hosting. This browser-only prototype intentionally does not store platform passwords or tokens.</div>
+<div style="margin-top:16px"><button class="btn" onclick="exportData()">Export my data (JSON)</button> <button class="btn danger" onclick="clearData()">Clear local data</button></div>
+</div></section>
+</div>
+<footer>
+<button class="active" data-foot="home" onclick="showView('home')"><span>⌂</span>Home</button>
+<button data-foot="planner" onclick="showView('planner')"><span>＋</span>Plan</button>
+<button data-foot="content" onclick="showView('content')"><span>▤</span>Queue</button>
+<button data-foot="script" onclick="showView('script')"><span>✎</span>Script</button>
+<button data-foot="analytics" onclick="showView('analytics')"><span>▥</span>Stats</button>
+</footer>
+<div id="toast" class="toast"></div>
+<script>
+const KEY='airf-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"analytics":[],"settings":{}}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2300)}
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));document.querySelectorAll('footer button').forEach(x=>x.classList.toggle('active',x.dataset.foot===v));if(v==='script'||v==='analytics')fillSelects();window.scrollTo({top:0,behavior:'smooth'});render()}
+function makePlan(){let topics=document.getElementById('topics').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!topics.length){toast('Add at least one topic first');return}let niche=document.getElementById('niche').value;let audience=document.getElementById('audience').value;topics.forEach((t,i)=>db.items.push({id:Date.now()+i,title:t,niche,audience,status:'Idea',hook:'',script:'',views:0,created:new Date().toISOString()}));persist();document.getElementById('topics').value='';showView('content');toast(topics.length+' topic(s) added')}
+function fillSelects(){['scriptItem','analyticsItem'].forEach(id=>{let s=document.getElementById(id),old=s.value;s.innerHTML=db.items.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('');if(old)s.value=old})}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateStatus(id,status){let x=db.items.find(x=>x.id==id);if(x){x.status=status;persist();toast('Status updated')}}
+function removeItem(id){if(confirm('Delete this content item?')){db.items=db.items.filter(x=>x.id!=id);persist()}}
+function editScript(id){showView('script');fillSelects();document.getElementById('scriptItem').value=id;let x=db.items.find(x=>x.id==id);document.getElementById('scriptTitle').value=x.title;document.getElementById('hook').value=x.hook||'';document.getElementById('scriptText').value=x.script||''}
+function saveScript(){let id=document.getElementById('scriptItem').value,x=db.items.find(x=>x.id==id);if(!x){toast('Create a content item first');return}x.title=document.getElementById('scriptTitle').value;x.hook=document.getElementById('hook').value;x.script=document.getElementById('scriptText').value;x.status=x.script?'Script drafted':x.status;persist();toast('Script saved')}
+function copyPrompt(){let title=document.getElementById('scriptTitle').value||' [TOPIC]';let p=`Write an original, engaging 5–7 minute YouTube narration in English about: ${title}. Audience: curious general viewers. Structure: 0–15s hook, brief setup, clear story with verified facts, useful examples, strong ending and natural CTA. Use short spoken sentences, avoid plagiarism, mark any uncertain claims, and do not invent sources. Target 750–900 words. Also provide a 60-second short-form adaptation, title options, description and 5 relevant hashtags.`;navigator.clipboard?.writeText(p).then(()=>toast('Prompt copied')).catch(()=>{prompt('Copy this prompt:',p)})}
+function saveAnalytics(){let id=document.getElementById('analyticsItem').value;if(!id){toast('Create a content item first');return}db.analytics.push({id:Number(id),views:Number(document.getElementById('views').value||0),duration:Number(document.getElementById('duration').value||0),likes:Number(document.getElementById('likes').value||0),notes:document.getElementById('notes').value,date:new Date().toISOString()});persist();toast('Performance saved')}
+function saveSettings(){db.settings={yt:document.getElementById('yt').value,ig:document.getElementById('ig').value};persist();toast('Settings saved')}
+function exportData(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='ai-reels-factory-data.json';a.click();URL.revokeObjectURL(u)}
+function clearData(){if(confirm('Permanently clear this app data on this device?')){localStorage.removeItem(KEY);db={items:[],analytics:[],settings:{}};render();toast('Local data cleared')}}
+function render(){document.getElementById('statIdeas').textContent=db.items.length;document.getElementById('statScripts').textContent=db.items.filter(x=>x.script).length;document.getElementById('statReady').textContent=db.items.filter(x=>x.status==='Ready').length;document.getElementById('statPublished').textContent=db.items.filter(x=>x.status==='Published').length;document.getElementById('weeklyCount').textContent=Math.min(db.items.length,7);document.getElementById('weeklyProgress').style.width=Math.min(db.items.length/7*100,100)+'%';document.getElementById('queueCount').textContent=db.items.length+' items';
+let list=document.getElementById('contentList');list.innerHTML=db.items.length?db.items.map(x=>`<div class="rowitem"><div style="min-width:0;flex:1"><b>${esc(x.title)}</b><small>${esc(x.niche)} · ${esc(x.status)}</small></div><button class="btn" onclick="editScript(${x.id})">Script</button><select aria-label="Status" onchange="updateStatus(${x.id},this.value)" style="max-width:105px;background:#0b1424;color:#dce7f7;border:1px solid #30415a;border-radius:8px;font-size:10px;padding:7px"><option ${x.status==='Idea'?'selected':''}>Idea</option><option ${x.status==='Script drafted'?'selected':''}>Script drafted</option><option ${x.status==='In production'?'selected':''}>In production</option><option ${x.status==='Ready'?'selected':''}>Ready</option><option ${x.status==='Published'?'selected':''}>Published</option></select><button class="btn danger" onclick="removeItem(${x.id})">×</button></div>`).join(''):'<div class="empty">No content yet. Add your first topic in Planner.</div>';
+let al=document.getElementById('analyticsList');al.innerHTML=db.analytics.length?db.analytics.slice().reverse().map(a=>{let x=db.items.find(x=>x.id===a.id);return `<div class="rowitem"><div><b>${esc(x?.title||'Deleted item')}</b><small>${a.views} views · ${a.likes} likes · ${a.duration}s avg duration</small></div></div>`}).join(''):'<div class="empty">No performance records yet.</div>';fillSelects()}
+function loadSettings(){document.getElementById('yt').value=db.settings.yt||'';document.getElementById('ig').value=db.settings.ig||''}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+loadSettings();render();
+</script>
+</body></html>
